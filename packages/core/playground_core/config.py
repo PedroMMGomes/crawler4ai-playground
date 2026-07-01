@@ -1,0 +1,14 @@
+"""Shared timeouts and limits."""
+
+DEFAULT_REQUEST_TIMEOUT_S = 60
+MAX_CRAWL_PAGES = 100
+MAX_MAP_LINKS = 500
+MAX_BFS_DEPTH = 4
+
+# Map service: shallow BFS (link discovery only)
+MAP_BFS_MAX_DEPTH = 2
+
+# Sitemap HTTP fetch
+SITEMAP_HTTP_TIMEOUT_S = 30.0
+SITEMAP_MAX_BYTES = 2_000_000
+SITEMAP_MAX_INDEX_FETCHES = 40

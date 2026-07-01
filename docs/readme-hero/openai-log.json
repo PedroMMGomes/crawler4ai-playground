@@ -1,0 +1,21 @@
+{
+  "model": "gpt-image-2",
+  "size": "1536x1024",
+  "n": 3,
+  "text": "SEARCH SCRAPE MAP CRAWL",
+  "prompt": "README hero banner for \"crawler4ai-playground\" - a local, Firecrawl-style playground of microservices (FastAPI + Crawl4AI) with a Vite front-end. Four services: Search (find URLs), Scrape (one page), Map (site structure), Crawl (multi-page). Thesis: a local web-data playground you control.\nEditorial isometric 3D, premium navy base (#0B1E2D), teal/cyan (#22D3EE/#2DD4BF), amber accent (#F59E0B), off-white. Dot-grid, studio lighting, subtle bloom. No logos/watermark.\nComposition (wide, 3 planes, <=6 blocks, left->right):\n- BACKGROUND: navy dot-grid sky, low teal constellation arc.\n- CENTER (hero): four distinct glowing translucent \"service\" tiles in a tidy row, each with an icon: SEARCH (magnifier), SCRAPE (single page/arrow), MAP (tree/grid nodes), CRAWL (spider/multi-page). They are the protagonists. A thin glowing \"gateway\" bar connects them to a small browser window.\n- LEFT: a small browser window with a URL bar, feeding INTO the services.\n- RIGHT (outcome): clean structured data output - a glowing JSON/code card or a neat table of extracted data, brightest amber point.\n- FOREGROUND: subtle reflective ground plane.\nMood: engineering, controlled, data-engineering workbench. Hierarchy: the 4 SERVICE TILES (center) + DATA OUTPUT (right) are protagonists.\nDo NOT include: real brand logos, office/business, stock charts, wireframe spheres, money, photographic people, watermarks. Bold modern sans-serif text overlay reading exactly \"SEARCH SCRAPE MAP CRAWL\", centered and clearly legible. Show ONLY this single headline — do NOT add any other labels, captions, callouts or annotations. Keep it to a maximum of 4 visual blocks.",
+  "files": [
+    {
+      "file": "C:\\1Repos\\crawler4ai-playground\\docs\\readme-hero\\openai-1.png",
+      "kb": 1803
+    },
+    {
+      "file": "C:\\1Repos\\crawler4ai-playground\\docs\\readme-hero\\openai-2.png",
+      "kb": 1766
+    },
+    {
+      "file": "C:\\1Repos\\crawler4ai-playground\\docs\\readme-hero\\openai-3.png",
+      "kb": 1838
+    }
+  ]
+}

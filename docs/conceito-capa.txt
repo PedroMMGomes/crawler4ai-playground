@@ -1,0 +1,10 @@
+﻿README hero banner for "crawler4ai-playground" - a local, Firecrawl-style playground of microservices (FastAPI + Crawl4AI) with a Vite front-end. Four services: Search (find URLs), Scrape (one page), Map (site structure), Crawl (multi-page). Thesis: a local web-data playground you control.
+Editorial isometric 3D, premium navy base (#0B1E2D), teal/cyan (#22D3EE/#2DD4BF), amber accent (#F59E0B), off-white. Dot-grid, studio lighting, subtle bloom. No logos/watermark.
+Composition (wide, 3 planes, <=6 blocks, left->right):
+- BACKGROUND: navy dot-grid sky, low teal constellation arc.
+- CENTER (hero): four distinct glowing translucent "service" tiles in a tidy row, each with an icon: SEARCH (magnifier), SCRAPE (single page/arrow), MAP (tree/grid nodes), CRAWL (spider/multi-page). They are the protagonists. A thin glowing "gateway" bar connects them to a small browser window.
+- LEFT: a small browser window with a URL bar, feeding INTO the services.
+- RIGHT (outcome): clean structured data output - a glowing JSON/code card or a neat table of extracted data, brightest amber point.
+- FOREGROUND: subtle reflective ground plane.
+Mood: engineering, controlled, data-engineering workbench. Hierarchy: the 4 SERVICE TILES (center) + DATA OUTPUT (right) are protagonists.
+Do NOT include: real brand logos, office/business, stock charts, wireframe spheres, money, photographic people, watermarks.

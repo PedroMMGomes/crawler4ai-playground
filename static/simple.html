@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teste local — API</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; background: #111; color: #eee; }
+    body { max-width: 52rem; margin: 1rem auto; padding: 0 0.75rem; }
+    h1 { font-size: 1.15rem; }
+    section { margin: 1rem 0; padding: 0.75rem; border: 1px solid #333; border-radius: 8px; background: #1a1a1a; }
+    label { display: block; font-size: 0.75rem; color: #999; margin-bottom: 0.25rem; }
+    input, select, textarea, button { font: inherit; }
+    input, select { width: 100%; max-width: 100%; padding: 0.4rem 0.5rem; box-sizing: border-box; }
+    textarea { width: 100%; min-height: 140px; box-sizing: border-box; padding: 0.5rem; background: #0d0d0d; color: #ccc; border: 1px solid #333; border-radius: 6px; }
+    button { padding: 0.45rem 0.75rem; margin-top: 0.5rem; cursor: pointer; border-radius: 6px; border: 1px solid #555; background: #2a2a2a; color: #fff; }
+    button:hover { background: #3a3a3a; }
+    .row { display: grid; gap: 0.5rem; }
+    @media (min-width: 520px) { .row.cols-2 { grid-template-columns: 1fr 1fr; } }
+    .hint { font-size: 0.8rem; color: #888; margin-top: 0.5rem; }
+    .ok { color: #6d6; }
+    .err { color: #e88; }
+    a { color: #8cf; }
+  </style>
+</head>
+<body>
+  <h1>Teste local dos serviços</h1>
+  <p class="hint">Gateway em <strong>mesmo origin</strong> (<code>/api/*</code>). Inicie os 5 processos (8001–8004 + 8080) e abra esta página em <a href="/test">/test</a>.</p>
+  <p class="hint"><a href="/health">GET /health</a> — estado dos microserviços.</p>
+
+  <section>
+    <h2>Search</h2>
+    <div class="row">
+      <div><label>Query</label><input id="q-search" type="text" value="python" /></div>
+      <div><label>Limite</label><input id="lim-search" type="number" value="5" min="1" max="25" /></div>
+    </div>
+    <button type="button" id="btn-search">POST /api/search</button>
+    <textarea id="out-search" readonly placeholder="JSON…"></textarea>
+  </section>
+
+  <section>
+    <h2>Scrape</h2>
+    <div class="row cols-2">
+      <div><label>URL</label><input id="url-scrape" type="url" value="https://example.com" /></div>
+      <div><label>Formato</label>
+        <select id="fmt-scrape">
+          <option value="markdown">markdown</option>
+          <option value="html">html</option>
+        </select>
+      </div>
+    </div>
+    <button type="button" id="btn-scrape">POST /api/scrape</button>
+    <textarea id="out-scrape" readonly placeholder="Markdown ou HTML…"></textarea>
+  </section>
+
+  <section>
+    <h2>Map</h2>
+    <div class="row cols-2">
+      <div><label>URL</label><input id="url-map" type="url" value="https://example.com" /></div>
+      <div><label>Limite de links</label><input id="lim-map" type="number" value="30" min="1" max="500" /></div>
+    </div>
+    <div class="row cols-2">
+      <div><label>Modo</label>
+        <select id="mode-map">
+          <option value="auto" selected>auto (sitemap + BFS + página)</option>
+          <option value="sitemap">sitemap</option>
+          <option value="bfs">bfs</option>
+          <option value="links">links (só 1ª página)</option>
+        </select>
+      </div>
+      <div><label>Filtrar URLs (query)</label><input id="q-map" type="text" placeholder="opcional, substring" /></div>
+    </div>
+    <button type="button" id="btn-map">POST /api/map</button>
+    <textarea id="out-map" readonly placeholder="JSON…"></textarea>
+  </section>
+
+  <section>
+    <h2>Crawl</h2>
+    <div class="row cols-2">
+      <div><label>URL inicial</label><input id="url-crawl" type="url" value="https://example.com" /></div>
+      <div><label>Máx. páginas</label><input id="max-crawl" type="number" value="3" min="1" max="100" /></div>
+    </div>
+    <button type="button" id="btn-crawl">POST /api/crawl</button>
+    <textarea id="out-crawl" readonly placeholder="JSON (pode demorar)…"></textarea>
+  </section>
+
+  <p class="hint">UI completa (Vite): <a href="/">/</a> após <code>npm run build</code> em <code>web/</code>.</p>
+
+  <script>
+    async function post(path, body, outEl) {
+      outEl.value = "A pedir…";
+      outEl.className = "";
+      try {
+        const r = await fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const text = await r.text();
+        let pretty = text;
+        try { pretty = JSON.stringify(JSON.parse(text), null, 2); } catch (_) {}
+        if (path === "/api/scrape" && r.ok) {
+          try {
+            const j = JSON.parse(text);
+            if (j.markdown) { outEl.value = j.markdown; outEl.className = "ok"; return; }
+            if (j.html) { outEl.value = j.html.slice(0, 200000); outEl.className = "ok"; return; }
+          } catch (_) {}
+        }
+        outEl.value = pretty;
+        outEl.className = r.ok ? "ok" : "err";
+      } catch (e) {
+        outEl.value = String(e);
+        outEl.className = "err";
+      }
+    }
+
+    document.getElementById("btn-search").onclick = () =>
+      post("/api/search", {
+        query: document.getElementById("q-search").value.trim(),
+        limit: Number(document.getElementById("lim-search").value) || 5,
+      }, document.getElementById("out-search"));
+
+    document.getElementById("btn-scrape").onclick = () =>
+      post("/api/scrape", {
+        url: document.getElementById("url-scrape").value.trim(),
+        format: document.getElementById("fmt-scrape").value,
+      }, document.getElementById("out-scrape"));
+
+    document.getElementById("btn-map").onclick = () =>
+      post("/api/map", {
+        url: document.getElementById("url-map").value.trim(),
+        limit: Number(document.getElementById("lim-map").value) || 30,
+        mode: document.getElementById("mode-map").value,
+        query: document.getElementById("q-map").value.trim() || null,
+      }, document.getElementById("out-map"));
+
+    document.getElementById("btn-crawl").onclick = () =>
+      post("/api/crawl", {
+        url: document.getElementById("url-crawl").value.trim(),
+        max_pages: Number(document.getElementById("max-crawl").value) || 3,
+      }, document.getElementById("out-crawl"));
+  </script>
+</body>
+</html>
